@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Library SMK BUNDA KANDUNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="main-header" class="hidden">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="logo_bk64.jpg" alt="Logo SMK Bunda Kandung" class="header-logo">
+                E-Library | SMK BUNDA KANDUNG
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-page="home">Home</a></li>
+                <li><a href="#" data-page="buku-kunjungan">Buku Kunjungan</a></li>
+                <li><a href="#" data-page="ebook-pendidikan">E-book Pendidikan</a></li>
+                <li><a href="#" data-page="profil">Profil</a></li>
+            </ul>
+            <div class="search-icon">🔍</div>
+        </nav>
+    </header>
+
+    <main class="content-area">
+
+        <section id="login-page" class="page active-page login-background">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h2>SELAMAT DATANG       !</h2>
+                    <h3>SILAKAN LOGIN DISINI  </h3>
+                    <form>
+                        <label for="email">Email</label>
+                        <input type="email" id="email-login" placeholder="username@gmail.com">
+
+                        <label for="password">Password</label>
+                        <input type="password" id="password-login" placeholder="Password">
+                        
+                        <a href="#" class="forgot-password" onclick="showForgotPasswordPage()">Forgot Password?</a>
+
+                        <button type="submit" class="auth-button signin-button" onclick="loginSuccess(event)">Sign In</button>
+                    </form>
+                    <p class="separator-text">Atau</p>
+                    <button type="submit" class="auth-button signup-button" onclick="showPage('sign-up-page')">Sign Up</button>
+                    
+                    <div class="social-login">
+                        <button class="social-btn google-btn">G</button>
+                        <button class="social-btn yahoo-btn">Y</button>
+                        <button class="social-btn facebook-btn">f</button>
+                    </div>
+                </div>
+            </div>
+            <button class="about-button" id="about-btn">about this website?</button>
+        </section>
+
+        <section id="sign-up-page" class="page hidden login-background">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h2>SIGN UP SITE</h2>
+                    <h3>Register for free</h3>
+                    <form>
+                        <label for="email-register">Email</label>
+                        <input type="email" id="email-register" placeholder="username@gmail.com">
+
+                        <label for="password-register">Create Password</label>
+                        <input type="password" id="password-register" placeholder="Password">
+                        
+                        <button type="submit" class="auth-button signup-button" onclick="showLoginPage(event)">Sign Up</button>
+                    </form>
+                    <p class="login-link">Already have an account? <a href="#" onclick="showLoginPage(event)">Sign In</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="forgot-password-page" class="page hidden login-background">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h2>Forgot Password</h2>
+                    <form>
+                        <label for="email-forgot">Email</label>
+                        <input type="email" id="email-forgot" placeholder="username@gmail.com">
+                        
+                        <label for="telp-forgot">Nomor Telepon</label>
+                        <input type="text" id="telp-forgot" placeholder="No. telp">
+
+                        <label for="new-password">Password Baru</label>
+                        <input type="password" id="new-password" placeholder="Password">
+                        
+                        <label for="confirm-password">Konfirmasi Password</label>
+                        <input type="password" id="confirm-password" placeholder="Password">
+
+                        <button type="submit" class="auth-button signin-button" onclick="showLoginPage(event)">Sign In</button>
+                    </form>
+                    <p class="or-text">atau lanjutkan dengan</p>
+                    <div class="social-login">
+                        <button class="social-btn google-btn">G</button>
+                        <button class="social-btn github-btn"></button>
+                        <button class="social-btn facebook-btn">f</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="home-page" class="page hidden book-background">
+            <div class="home-hero">
+                <div class="hero-text">
+                    <h2>Selamat Datang</h2>
+                    <h1>DI PERPUSTAKAAN ONLINE</h1>
+                    <p class="tagline">SMK BUNDA KANDUNG</p>
+                    <p class="quote">"Perpustakaan menyimpan energi yang mendorong imajinasi. Mereka membuka jendela ke dunia dan menginspirasi kita untuk mengeksplorasi dan mencapai, dan berkontribusi untuk meningkatkan kualitas hidup kita." <br>--Sidney Sheldon</p>
+                </div>
+            </div>
+            <div class="footer-area">
+                <h2 class="footer-title">PERPUSTAKAAN ONLINE</h2>
+                <p class="credit">diciptakan oleh komunitas: Dr. Adelio, Dr. Hazza, Dr. Nabil</p>
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h4>Tentang Kami</h4>
+                        <p>NAMA SEKOLAH: SMK BUNDA KANDUNG</p>
+                        <p>TANGGAL PEMBANGUNAN: 7 OKTOBER 1964</p>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Kontak</h4>
+                        <p>Tel: (021) 555-0130</p>
+                        <p>Email: smkbundakandung@gmail.com</p>
+                        <p class="address">ALAMAT: Jl. Palapa Raya No. 2 Pasar Minggu, Jakarta Selatan</p>
+                    </div>
+                </div>
+            </div>
+            <div class="home-decor">📚</div>
+        </section>
+
+        <section id="buku-kunjungan-page" class="page hidden book-background">
+            <div class="kunjungan-decor-pen">✍️</div>
+
+            <div class="kunjungan-container">
+                <div class="kunjungan-header">BUKU KUNJUNGAN</div>
+                
+                <div class="kunjungan-buku-shelf">
+                    <div class="kunjungan-book-grid">
+                        <div class="kunjungan-book"></div><div class="kunjungan-book"></div>
+                        <div class="kunjungan-book"></div><div class="kunjungan-book"></div>
+                        <div class="kunjungan-book"></div><div class="kunjungan-book"></div>
+                        <div class="kunjungan-book"></div><div class="kunjungan-book"></div>
+                        <div class="kunjungan-book"></div><div class="kunjungan-book"></div>
+                        <div class="kunjungan-book"></div><div class="kunjungan-book"></div>
+                    </div>
+                </div>
+
+                <div class="kunjungan-form-header">Registrasi Pinjam Buku</div>
+                <div class="kunjungan-form">
+                    
+                    <div class="input-group">
+                        <label for="peminjam">Nama peminjam :</label>
+                        <input type="text" id="peminjam">
+                    </div>
+                    <div class="input-group">
+                        <label>Jenis Kelamin :</label>
+                        <div class="gender-selection">
+                            <input type="radio" id="laki" name="gender" value="laki-laki">
+                            <label for="laki">laki-laki</label>
+                            
+                            <input type="radio" id="perempuan" name="gender" value="perempuan">
+                            <label for="perempuan">perempuan</label>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="buku-pinjam">Buku Yang Di Pinjam :</label>
+                        <input type="text" id="buku-pinjam">
+                    </div>
+                    <div class="empty-group"></div>
+
+                    <div class="input-group">
+                        <label for="lama-pinjam">Tanggal Kembali :</label>
+                        <input type="date" id="lama-pinjam" class="date-input"> 
+                    </div>
+                    <div class="empty-group"></div>
+
+                    <div class="input-group">
+                        <label for="catatan">Catatan :</label>
+                        <textarea id="catatan" class="note-textarea"></textarea> 
+                    </div>
+                    <div class="input-group confirm-row">
+                        <label></label> 
+                        <button class="confirm-btn">konfirmasi</button>
+                    </div>
+                </div>
+            </div>
+            <div class="kunjungan-decor-signature">🖋️</div>
+        </section>
+
+        <section id="profil-page" class="page hidden book-background">
+            <div class="profil-header-area">
+                <div class="profil-title">PROFIL</div>
+                <p class="profil-quote">Perpustakaan menyimpan energi yang mendorong imajinasi. Mereka membuka jendela ke dunia dan menginspirasi kita untuk mengeksplorasi dan mencapai, dan berkontribusi untuk meningkatkan kualitas hidup kita. --Sidney Sheldon</p>
+            </div>
+
+            <div class="profile-content">
+                <h3>PROFIL ANDA</h3>
+                <div class="profile-card-wrapper">
+                    <div class="profile-placeholder-icon left-icon"></div>
+                    
+                    <div class="profile-picture-container">
+                        <img src="dicaprio_young.jpg" alt="Foto Profil Pengguna" class="profile-picture-img">
+                    </div>
+                    
+                    <div class="profile-placeholder-icon right-icon"></div>
+                </div>
+
+                <input type="text" value="Adelio" class="profile-name-input">
+
+                <button class="logout-btn" onclick="showLogoutModal()">logout</button>
+            </div>
+
+            <div id="logout-modal" class="modal-overlay hidden">
+                <div class="modal-box">
+                    <p>APAKAH ANDA YAKIN BAHWA ANDA INGIN MENGELUARKAN AKUN ANDA DARI E - LIBARY SMK BUNDA KANDUNG</p>
+                    <button class="logout-btn-confirm" onclick="confirmLogout()">logout</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="ebook-main-menu" class="page hidden book-background">
+            
+            <div class="ebook-decor-left">🎓</div>
+            <div class="ebook-decor-right">📖</div>
+
+            <div class="ebook-menu-container">
+                <div class="menu-header">BUKU PEMBELAJARAN</div>
+                
+                <div class="jurusan-group rpl-group">
+                    <div class="jurusan-header">RPL</div>
+                    <div class="rpl-section-content section-content">
+                        <div class="menu-row">
+                            <button class="menu-button" onclick="loadClassEbooks('RPL', 'X')">X</button>
+                            <button class="menu-button" onclick="loadClassEbooks('RPL', 'XI')">XI</button>
+                            <button class="menu-button" onclick="loadClassEbooks('RPL', 'XII')">XII</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jurusan-group tpm-group">
+                    <div class="jurusan-header">TPM</div>
+                    <div class="tpm-section-content section-content">
+                        <div class="menu-row">
+                            <button class="menu-button" onclick="loadClassEbooks('TPM', 'X')">X</button>
+                            <button class="menu-button" onclick="loadClassEbooks('TPM', 'XI')">XI</button>
+                            <button class="menu-button" onclick="loadClassEbooks('TPM', 'XII')">XII</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="jurusan-group titl-group">
+                    <div class="jurusan-header">TITL</div>
+                    <div class="titl-section-content section-content">
+                        <div class="menu-row">
+                            <button class="menu-button" onclick="loadClassEbooks('TITL', 'X')">X</button>
+                            <button class="menu-button" onclick="loadClassEbooks('TITL', 'XI')">XI</button>
+                            <button class="menu-button" onclick="loadClassEbooks('TITL', 'XII')">XII</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="jurusan-group dkv-group">
+                    <div class="jurusan-header">DKV</div>
+                    <div class="dkv-section-content section-content">
+                        <div class="menu-row">
+                            <button class="menu-button" onclick="loadClassEbooks('DKV', 'X')">X</button>
+                            <button class="menu-button" onclick="loadClassEbooks('DKV', 'XI')">XI</button>
+                            <button class="menu-button" onclick="loadClassEbooks('DKV', 'XII')">XII</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section id="ebook-tpm-page" class="page hidden book-background">
+             <div class="ebook-container">
+                 <div class="ebook-header" id="tpm-header"></div>
+                 <div class="ebook-grid">
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                 </div>
+                 <div class="ebook-navigation" id="tpm-nav"></div>
+             </div>
+        </section>
+        
+        <section id="ebook-rpl-page" class="page hidden book-background">
+             <div class="ebook-container">
+                 <div class="ebook-header" id="rpl-header"></div>
+                 <div class="ebook-grid">
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                 </div>
+                 <div class="ebook-navigation" id="rpl-nav"></div>
+             </div>
+        </section>
+        
+        <section id="ebook-titl-page" class="page hidden book-background">
+             <div class="ebook-container">
+                 <div class="ebook-header" id="titl-header"></div>
+                 <div class="ebook-grid">
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                 </div>
+                 <div class="ebook-navigation" id="titl-nav"></div>
+             </div>
+        </section>
+
+        <section id="ebook-dkv-page" class="page hidden book-background">
+             <div class="ebook-container">
+                 <div class="ebook-header" id="dkv-header"></div>
+                 <div class="ebook-grid">
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                     <div class="ebook-item"></div><div class="ebook-item"></div>
+                 </div>
+                 <div class="ebook-navigation" id="dkv-nav"></div>
+             </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

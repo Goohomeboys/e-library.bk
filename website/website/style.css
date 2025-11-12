@@ -1,0 +1,1096 @@
+/* PALET WARNA
+--DarkBlue: #0d47a1;
+--MediumBlue: #1a73e8;
+--LightBlue: #4fc3f7;
+--AccentYellow: #ffd700;
+--AccentRed: #d32f2f;
+--GreyBG: #a9a9a9;
+*/
+
+/* RESET DAN FONT */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f0f0f0;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* UTILITAS */
+.hidden { display: none !important; }
+.active-page { display: flex !important; flex-direction: column; }
+.auth-button { transition: background-color 0.3s, transform 0.2s; }
+
+
+/* ================================================= */
+/* 1. STYLING HEADER & NAVIGASI */
+/* ================================================= */
+
+#main-header {
+    width: 100%;
+    position: fixed;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: rgba(13, 71, 161, 0.9);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #ffd700;
+}
+
+.header-logo {
+    height: 60px;
+    width: auto;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 45px;
+    font-size: 1em;
+    font-weight: 400;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    color: #ffd700;
+    border-bottom: 2px solid #ffd700;
+    font-weight: 600;
+}
+
+.search-icon {
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 5px;
+    border: 1px solid white;
+    border-radius: 50%;
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 150;
+    margin-left: 20px;
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+}
+
+.menu-toggle.is-active .bar:nth-child(2) {
+    opacity: 0;
+}
+.menu-toggle.is-active .bar:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+}
+.menu-toggle.is-active .bar:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+}
+
+
+/* ================================================= */
+/* 2. LOGIN & AUTH PAGES STYLING (FINAL) */
+/* ================================================= */
+
+.login-background {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* --- MODIFIKASI: BACKGROUND DENGAN GAMBAR UPACARA --- */
+    background-image: url('upacara_bk.jpg'); /* Background dari file upacara_bk.jpg */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: rgba(0, 0, 0, 0.7); /* Warna gelap (hitam) */
+    background-blend-mode: overlay; /* Efek overlay agar gambar gelap dan teks menonjol */
+    /* --------------------------------------------------- */
+    position: relative;
+    padding-bottom: 50px;
+}
+
+.auth-container {
+    padding: 20px;
+}
+
+.auth-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    padding: 70px 50px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 750px;
+    width: 100%;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.auth-box h2 {
+    font-size: 2.8em;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.auth-box h3 {
+    font-size: 1.7em;
+    margin-bottom: 50px;
+    font-weight: 400;
+}
+
+.auth-box label {
+    display: block;
+    text-align: left;
+    margin-top: 25px;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 18px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-size: 1.2em;
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    margin-top: 15px;
+    color: #bbdefb;
+    text-decoration: none;
+    font-size: 1em;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.4em;
+    margin-top: 30px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.signin-button {
+    background-color: #0d47a1;
+    color: white;
+}
+.signin-button:hover {
+    background-color: #0a3a80;
+}
+
+.signup-button {
+    background-color: #4fc3f7;
+    color: #0d47a1;
+    margin-top: 15px;
+}
+.signup-button:hover {
+    background-color: #3faeeb;
+}
+
+.separator-text, .or-text, .login-link {
+    margin: 40px 0 20px;
+    font-size: 1.1em;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.login-link a {
+    color: #ffd700;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.social-login {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* STYLING TOMBOL SOSIAL */
+.social-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.8em;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+}
+
+.social-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-color: #ffd700;
+    transform: scale(1.1);
+}
+
+.social-btn i.fa-google {
+    color: #db4437;
+}
+.social-btn i.fa-facebook-f {
+    color: #4fc3f7;
+}
+.social-btn i.fa-github {
+    color: #a9a9a9;
+}
+
+
+.about-button {
+    position: absolute;
+    bottom: 30px;
+    padding: 15px 50px;
+    background-color: #ffd700;
+    color: #0d47a1;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    font-size: 1.2em;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .auth-box {
+        padding: 30px;
+        max-width: 90%;
+    }
+
+    .auth-box h2 { font-size: 2em; }
+    .auth-box h3 { font-size: 1.2em; margin-bottom: 30px; }
+    .auth-box label { font-size: 1em; margin-top: 15px; }
+    .auth-box input { padding: 12px; font-size: 1em; }
+    .auth-button { padding: 12px; font-size: 1.1em; margin-top: 20px; }
+    .social-login { gap: 15px; margin-top: 25px; }
+    .social-btn { width: 45px; height: 45px; font-size: 1.4em; border: 1px solid rgba(255, 255, 255, 0.8); }
+    .about-button { padding: 12px 40px; font-size: 1.1em; }
+}
+
+
+/* ================================================= */
+/* 3. HOME PAGE STYLING */
+/* ================================================= */
+
+.book-background {
+    min-height: 100vh;
+    padding-top: 70px;
+    background-image: url('image_15e519.jpg'); /* Rak buku umum (Fallback) */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-attachment: fixed;
+}
+
+/* DEFINISI SPESIFIK untuk HOME PAGE DENGAN GAMBAR UPACARA BARU */
+#home-page.book-background {
+    /* MENGGUNAKAN GAMBAR UPACARA SEPERTI LOGIN */
+    background-image: url('upacara_bk.jpg');
+    /* OVERLAY AGAR KONTEN HOME TERLIHAT JELAS DI ATAS GAMBAR */
+    background-color: rgba(0, 0, 0, 0.4);
+    background-blend-mode: overlay;
+}
+
+/* ================================================= */
+/* Ikon Baut dan Piala dengan Kotak Hiasan */
+/* ================================================= */
+
+.icon-box {
+    display: inline-flex; /* Agar kotak mengikuti ukuran ikon */
+    justify-content: center;
+    align-items: center;
+    padding: 8px; /* Padding di dalam kotak */
+    border: 2px solid white; /* Border putih */
+    border-radius: 8px; /* Sudut sedikit membulat */
+    background-color: rgba(0, 0, 0, 0.4); /* Background gelap transparan */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sedikit bayangan */
+    transition: transform 0.2s, box-shadow 0.2s; /* Animasi hover */
+    cursor: pointer;
+}
+
+.icon-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Styling untuk ikon di dalam kotak */
+.icon-box i {
+    font-size: 2.2em; /* Ukuran ikon lebih besar */
+    color: white; /* Warna ikon putih */
+}
+
+/* Posisi Ikon pada Halaman */
+.settings-icon {
+    position: absolute;
+    top: 50%;
+    left: 20px; /* Jarak dari kiri */
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.trophy-icon {
+    position: absolute;
+    top: 50%;
+    right: 20px; /* Jarak dari kanan */
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+/* ================================================= */
+/* AKHIR Ikon Baut dan Piala */
+/* ================================================= */
+
+
+.home-hero {
+    width: 100%;
+    padding: 100px 50px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.hero-text h2 { font-size: 1.8em; font-weight: 300; margin-bottom: 5px; }
+.hero-text h1 { font-size: 3.5em; font-weight: 700; margin-bottom: 10px; }
+.hero-text .tagline { font-size: 1.5em; font-weight: 400; margin-bottom: 30px; }
+.hero-text .quote {
+    max-width: 900px;
+    margin: 0 auto;
+    font-style: italic;
+    line-height: 1.6;
+    font-weight: 300;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 20px;
+}
+
+.home-decor {
+    position: absolute;
+    top: 55px;
+    right: 50px;
+    font-size: 8em;
+    color: rgba(255, 255, 255, 0.2);
+    opacity: 0.5;
+    z-index: 5;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+
+.footer-area {
+    width: 100%;
+    background-color: #0d47a1;
+    color: white;
+    padding: 50px;
+    text-align: center;
+}
+.footer-title {
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffd700;
+}
+.credit {
+    font-size: 1em;
+    font-weight: 300;
+    margin-bottom: 40px;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+}
+.footer-column h4 {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #1a73e8;
+    padding-bottom: 5px;
+}
+.footer-column p {
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+/* ================================================= */
+/* 4. PROFIL PAGE STYLING */
+/* ================================================= */
+
+
+.profil-header-area {
+    width: 100%;
+    padding: 50px 50px 30px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-align: center;
+}
+.profil-title {
+    font-size: 3em;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.profil-quote {
+    max-width: 800px;
+    margin: 0 auto;
+    font-style: italic;
+    font-weight: 300;
+}
+
+
+.profile-content {
+    background-color: rgba(13, 71, 161, 0.9);
+    width: 100%;
+    padding: 50px;
+    text-align: center;
+    color: white;
+    border-top: 10px solid #1a73e8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: none;
+    background-repeat: repeat;
+    background-size: 100% auto;
+}
+
+.profile-content h3 {
+    font-size: 2em;
+    margin-bottom: 40px;
+}
+
+.profile-card-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 30px;
+}
+
+.profile-picture-container {
+    width: 250px;
+    height: 250px;
+    border: 5px solid red;
+    border-radius: 10px;
+    background-color: #ccc;
+    box-shadow: 0 0 0 5px white, 0 10px 20px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.profile-picture-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+.profile-name-input {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #333;
+    width: 280px;
+    border: 3px solid black;
+}
+
+.logout-btn {
+    padding: 15px 40px;
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2em;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+/* Modal Logout */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.modal-box {
+    background-color: #0d47a1;
+    color: white;
+    padding: 60px;
+    border-radius: 15px;
+    max-width: 650px;
+    text-align: center;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
+    border: 5px solid #000;
+}
+
+.modal-box p {
+    font-size: 1.5em;
+    margin-bottom: 40px;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+.logout-btn-confirm {
+    padding: 12px 50px;
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+/* ================================================= */
+/* 5. BUKU KUNJUNGAN PAGE STYLING */
+/* ================================================= */
+
+.kunjungan-container {
+    width: 90%;
+    max-width: 1200px;
+    background-color: rgba(224, 224, 224, 0.9);
+    margin: 50px 0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 10;
+}
+
+.kunjungan-header, .kunjungan-form-header {
+    background-color: #0d47a1;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.6em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 3px solid #64b5f6;
+}
+
+.kunjungan-buku-shelf {
+    background-color: #a9a9a9;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 2px solid #666;
+}
+
+.kunjungan-book-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+/* Gambar Buku Kunjungan (Placeholder) */
+.kunjungan-book {
+    background-image: url('image_04ffc6.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 3px solid #0d47a1;
+    height: 120px;
+    border-radius: 5px;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.kunjungan-book::after {
+    content: '';
+    position: absolute;
+    bottom: -21px;
+    left: 10%;
+    width: 80%;
+    height: 16px;
+    background-color: #d32f2f;
+    border-radius: 3px;
+}
+
+/* Perataan Input */
+.kunjungan-form {
+    background-color: #a9a9a9;
+    padding: 25px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 30px;
+    align-items: center;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-group label {
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 150px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.input-group input[type="text"],
+.input-group input[type="date"],
+.input-group textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #0d47a1;
+    flex-grow: 1;
+}
+
+.gender-selection {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    background-color: white;
+    border-radius: 5px;
+    border: 1px solid #0d47a1;
+    flex-grow: 1;
+    white-space: nowrap;
+}
+
+.gender-selection label {
+    font-weight: 400;
+    cursor: pointer;
+    margin-right: -5px;
+    min-width: unset;
+    text-align: left;
+}
+
+.gender-selection input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    border: 2px solid #0d47a1;
+    border-radius: 50%;
+    margin: 0;
+    cursor: pointer;
+    position: relative;
+    top: 1px;
+    flex-grow: 0 !important;
+}
+
+.gender-selection input[type="radio"]:checked {
+    background-color: #0d47a1;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #0d47a1;
+}
+
+.date-input {
+    width: 150px;
+    flex-grow: 0 !important;
+}
+
+.note-textarea {
+    resize: vertical;
+    min-height: 40px;
+    max-height: 80px;
+    flex-grow: 1 !important;
+}
+
+.confirm-row {
+    justify-content: flex-end;
+    grid-column: 2 / 3;
+}
+
+.confirm-row .confirm-btn {
+    padding: 10px 20px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-grow: 0;
+}
+.confirm-row .confirm-btn:hover {
+    background-color: #0a5ad7;
+}
+
+.confirm-row label {
+    flex-grow: 1;
+    min-width: unset;
+}
+
+/* ================================================= */
+/* 6. E-BOOK MAIN MENU STYLING */
+/* ================================================= */
+
+.ebook-menu-container {
+    width: 90%;
+    max-width: 900px;
+    background-color: rgba(255, 255, 255, 0.9);
+    margin: 50px 0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 10;
+}
+
+.menu-header {
+    background-color: #d32f2f;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.8em;
+    font-weight: 700;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    border: 3px solid #000;
+}
+
+.jurusan-group {
+    margin-bottom: 30px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.jurusan-header {
+    background-color: #0d47a1;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: 700;
+    border: 4px solid;
+    border-bottom: none;
+    position: relative;
+    z-index: 2;
+}
+
+.section-content {
+    background-color: #a9a9a9;
+    padding: 30px 20px;
+    border: 4px solid #0d47a1;
+    border-top: none;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    /* Placeholder untuk latar belakang rak buku abstrak */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="%23c4c4c4"/><rect x="5" y="10" width="90" height="20" fill="%239a9a9a"/><rect x="5" y="40" width="90" height="20" fill="%239a9a9a"/><rect x="5" y="70" width="90" height="20" fill="%239a9a9a"/></svg>');
+    background-size: 100% 100%;
+}
+
+
+/* RPL: Komputer */
+.rpl-section-content::before {
+    content: '💻';
+    position: absolute;
+    font-size: 7em;
+    opacity: 0.3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    z-index: 1;
+}
+.rpl-group .jurusan-header { border-color: #4fc3f7; }
+
+/* TPM: Mesin */
+.tpm-section-content::before {
+    content: '⚙️';
+    position: absolute;
+    font-size: 7em;
+    opacity: 0.3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    z-index: 1;
+}
+.tpm-group .jurusan-header { border-color: #9c27b0; }
+
+/* TITL: Listrik */
+.titl-section-content::before {
+    content: '💡';
+    position: absolute;
+    font-size: 7em;
+    opacity: 0.3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    z-index: 1;
+}
+.titl-group .jurusan-header { border-color: #d32f2f; }
+
+/* DKV: Seni/Desain */
+.dkv-section-content::before {
+    content: '🎨';
+    position: absolute;
+    font-size: 7em;
+    opacity: 0.3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    z-index: 1;
+}
+.dkv-group .jurusan-header { border-color: #ffd700; }
+
+
+.menu-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+    gap: 40px;
+    z-index: 2;
+    position: relative;
+    padding: 10px 0;
+    border-bottom: 2px dashed rgba(0, 0, 0, 0.4);
+}
+
+.menu-button {
+    padding: 12px 45px;
+    background-color: #0d47a1;
+    color: white;
+    border: 2px solid #fff;
+    border-radius: 25px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    min-width: 90px;
+    text-align: center;
+}
+
+.menu-button:hover {
+    background-color: #1a73e8;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* ================================================= */
+/* 7. E-BOOK DETAIL PAGE (Buku) */
+/* ================================================= */
+
+.ebook-container {
+    width: 90%;
+    max-width: 1000px;
+    background-color: rgba(196, 196, 196, 0.9);
+    margin: 50px auto 0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    border: 5px solid #fff;
+    position: relative;
+}
+
+.ebook-header {
+    background-color: #0d47a1;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.6em;
+    font-weight: 600;
+    margin-bottom: 25px;
+    border-radius: 5px;
+    border: 3px solid #9c27b0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ebook-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    padding: 20px 0;
+}
+
+/* KOTAK E-BOOK UMUM */
+.ebook-item {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 3px solid #000;
+    height: 250px;
+    width: 100%;
+    border-radius: 5px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    background-image: url('image_fb0edc.png');
+}
+
+.ebook-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
+}
+
+.ebook-item::after {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: -15px;
+    left: 10%;
+    width: 80%;
+    height: 15px;
+    background-color: #0d47a1;
+    border-radius: 5px 5px 0 0;
+    border: 1px solid #1a73e8;
+}
+
+.nav-button {
+    padding: 12px 35px;
+    background-color: #0d47a1;
+    color: white;
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.ebook-navigation {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    background-color: transparent;
+    padding: 20px 100px;
+}
+
+/* ================================================= */
+/* 8. RESPONSIFITAS (MEDIA QUERIES) */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    /* HEADER & NAVIGASI */
+    .navbar { padding: 10px 20px; }
+    .menu-toggle { display: flex; }
+    .nav-links {
+        position: fixed;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        height: 0;
+        background-color: #0d47a1;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .nav-links.nav-active { height: 250px; padding: 10px 0; }
+    .nav-links li a { padding: 10px; }
+    .logo { font-size: 1.2em; gap: 5px; }
+    .header-logo { height: 40px; }
+
+    /* HOME PAGE */
+    .home-hero { padding: 50px 20px; }
+    .hero-text h1 { font-size: 2.5em; }
+    .hero-text .tagline { font-size: 1.2em; }
+    .home-decor { display: none; }
+
+    /* Ikon Baut dan Piala */
+    .settings-icon, .trophy-icon {
+        top: 20px; /* Sesuaikan posisi vertikal untuk mobile */
+        transform: none; /* Hapus transformasi agar tidak bertabrakan */
+        left: unset;
+        right: unset;
+    }
+    .settings-icon { left: 20px; }
+    .trophy-icon { right: 20px; }
+
+    /* BUKU KUNJUNGAN */
+    .kunjungan-container { width: 95%; padding: 20px; }
+    .kunjungan-book-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .kunjungan-form { grid-template-columns: 1fr; gap: 15px; }
+    .input-group label { min-width: unset; text-align: left; }
+    .confirm-row { grid-column: 1 / 2; justify-content: flex-start; }
+    .confirm-row label { display: none; }
+
+    /* EBOOK DETAIL */
+    .ebook-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .ebook-navigation { padding: 15px 20px; }
+
+    /* PROFIL */
+    .profile-card-wrapper { flex-direction: column; gap: 20px; }
+
+    /* FOOTER */
+    .footer-content { flex-direction: column; gap: 30px; text-align: center; }
+}
